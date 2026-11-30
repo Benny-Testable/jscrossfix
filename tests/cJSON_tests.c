@@ -129,6 +129,14 @@ static void cjson_detach_via_pointer(void)
     cJSON_Delete(obj);
 }
 
+static void cjson_replace_item_in_object(void)
+{
+    cJSON *obj = cJSON_CreateObject();
+    cJSON_AddItemToObject(obj, "n", cJSON_CreateNumber(1));
+    TEST_ASSERT_TRUE(cJSON_ReplaceItemInObject(obj, "n", cJSON_CreateNumber(2)));
+    cJSON_Delete(obj);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -146,5 +154,6 @@ int main(void)
     RUN_TEST(cjson_create_string_array_payload);
     RUN_TEST(cjson_add_item_reference_keeps_sibling);
     RUN_TEST(cjson_detach_via_pointer);
+    RUN_TEST(cjson_replace_item_in_object);
     return UNITY_END();
 }
