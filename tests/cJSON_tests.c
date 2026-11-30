@@ -202,5 +202,6 @@ int main(void)
     RUN_TEST(cjson_pairing_smoke_1);
     RUN_TEST(cjson_pairing_smoke_2);
     RUN_TEST(cjson_pairing_smoke_3);
+    RUN_TEST(cjson_pairing_smoke_4);
     return UNITY_END();
 }
