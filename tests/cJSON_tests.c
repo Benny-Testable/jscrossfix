@@ -109,6 +109,15 @@ static void cjson_create_string_array_payload(void)
     cJSON_Delete(arr);
 }
 
+static void cjson_add_item_reference_keeps_sibling(void)
+{
+    cJSON *arr = cJSON_CreateArray();
+    cJSON *item = cJSON_CreateNumber(9);
+    TEST_ASSERT_TRUE(cJSON_AddItemReferenceToArray(arr, item));
+    cJSON_Delete(arr);
+    cJSON_Delete(item);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -124,5 +133,6 @@ int main(void)
     RUN_TEST(cjson_raw_type_round_trip);
     RUN_TEST(cjson_create_int_array_payload);
     RUN_TEST(cjson_create_string_array_payload);
+    RUN_TEST(cjson_add_item_reference_keeps_sibling);
     return UNITY_END();
 }
