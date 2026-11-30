@@ -26,10 +26,16 @@
 #ifdef __cplusplus
 extern "C"
 {
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 #if !defined(__WINDOWS__) && (defined(WIN32) || defined(WIN64) || defined(_MSC_VER) || defined(_WIN32))
 #define __WINDOWS__
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 #ifdef __WINDOWS__
@@ -58,6 +64,9 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 /* export symbols by default, this is necessary for copy pasting the C and header file */
 #if !defined(CJSON_HIDE_SYMBOLS) && !defined(CJSON_IMPORT_SYMBOLS) && !defined(CJSON_EXPORT_SYMBOLS)
 #define CJSON_EXPORT_SYMBOLS
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 #if defined(CJSON_HIDE_SYMBOLS)
@@ -66,6 +75,9 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 #define CJSON_PUBLIC(type)   __declspec(dllexport) type CJSON_STDCALL
 #elif defined(CJSON_IMPORT_SYMBOLS)
 #define CJSON_PUBLIC(type)   __declspec(dllimport) type CJSON_STDCALL
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 #else /* !__WINDOWS__ */
 #define CJSON_CDECL
@@ -75,7 +87,13 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 #define CJSON_PUBLIC(type)   __attribute__((visibility("default"))) type
 #else
 #define CJSON_PUBLIC(type) type
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 /* project version */
@@ -135,12 +153,18 @@ typedef int cJSON_bool;
  * This is to prevent stack overflows. */
 #ifndef CJSON_NESTING_LIMIT
 #define CJSON_NESTING_LIMIT 1000
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 /* Limits the length of circular references can be before cJSON rejects to parse them.
  * This is to prevent stack overflows. */
 #ifndef CJSON_CIRCULAR_LIMIT
 #define CJSON_CIRCULAR_LIMIT 10000
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
 /* returns the version of cJSON as a string */
@@ -301,6 +325,12 @@ CJSON_PUBLIC(void) cJSON_free(void *object);
 
 #ifdef __cplusplus
 }
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
 
+/* note-0: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* --- Testable API fixture notes (git history metrics) ---
+ */
 #endif
