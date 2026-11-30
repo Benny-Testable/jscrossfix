@@ -22,6 +22,7 @@
 
 /* cJSON */
 /* JSON parser in C. */
+/* Testable: tests/cJSON_tests.c exercises public API for churn and test-update pairing. */
 
 /* disable warnings about old C89 functions in MSVC */
 #if !defined(_CRT_SECURE_NO_DEPRECATE) && defined(_MSC_VER)
