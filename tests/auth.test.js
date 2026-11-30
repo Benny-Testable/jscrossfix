@@ -19,4 +19,9 @@ describe('auth', function () {
     assert.strictEqual(decision.allowed, false);
     assert.strictEqual(decision.reason, 'unknown-actor');
   });
+
+  it('lets only admins delete', function () {
+    assert.strictEqual(authorize({ role: 'editor' }, 'delete').reason, 'only-admin-can-delete');
+    assert.strictEqual(authorize({ role: 'admin' }, 'delete').allowed, true);
+  });
 });

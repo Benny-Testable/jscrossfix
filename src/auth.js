@@ -7,6 +7,9 @@ function authorize(actor, action) {
   if (actor.role === 'viewer' && action === 'write') {
     return { allowed: false, reason: 'viewer-cannot-write' };
   }
+  if (action === 'delete' && actor.role !== 'admin') {
+    return { allowed: false, reason: 'only-admin-can-delete' };
+  }
   return { allowed: true, reason: 'ok' };
 }
 
