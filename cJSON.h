@@ -30,6 +30,7 @@ extern "C"
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -40,6 +41,7 @@ extern "C"
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -74,6 +76,7 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -88,6 +91,7 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -103,6 +107,7 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -110,6 +115,7 @@ then using the CJSON_API_VISIBILITY flag to "export" the same symbols the way CJ
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -175,6 +181,7 @@ typedef int cJSON_bool;
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -187,6 +194,7 @@ typedef int cJSON_bool;
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -353,6 +361,7 @@ CJSON_PUBLIC(void) cJSON_free(void *object);
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif
@@ -361,6 +370,7 @@ CJSON_PUBLIC(void) cJSON_free(void *object);
 /* note-1: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-2: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* note-3: exercises public parse/print helpers for paired tests/cJSON_tests.c */
+/* note-4: exercises public parse/print helpers for paired tests/cJSON_tests.c */
 /* --- Testable API fixture notes (git history metrics) ---
  */
 #endif

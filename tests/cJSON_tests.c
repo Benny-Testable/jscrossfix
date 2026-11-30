@@ -46,6 +46,16 @@ static void cjson_invalid_json_sets_error_ptr(void)
     TEST_ASSERT_NOT_NULL(cJSON_GetErrorPtr());
 }
 
+static void cjson_get_string_and_number_value_helpers(void)
+{
+    cJSON *s = cJSON_CreateString("x");
+    cJSON *n = cJSON_CreateNumber(3.5);
+    TEST_ASSERT_EQUAL_STRING("x", cJSON_GetStringValue(s));
+    TEST_ASSERT_EQUAL_DOUBLE(3.5, cJSON_GetNumberValue(n));
+    cJSON_Delete(s);
+    cJSON_Delete(n);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -54,5 +64,6 @@ int main(void)
     RUN_TEST(cjson_parse_with_length_accepts_object);
     RUN_TEST(cjson_parse_with_opts_requires_terminator_when_asked);
     RUN_TEST(cjson_invalid_json_sets_error_ptr);
+    RUN_TEST(cjson_get_string_and_number_value_helpers);
     return UNITY_END();
 }
