@@ -176,6 +176,12 @@ static void cjson_null_getters_return_zero(void)
     TEST_ASSERT_TRUE(cJSON_IsInvalid(NULL));
 }
 
+static void cjson_pairing_smoke_1(void) { TEST_ASSERT_NOT_NULL(cJSON_CreateNull()); cJSON_Delete(cJSON_CreateNull()); }
+static void cjson_pairing_smoke_2(void) { TEST_ASSERT_TRUE(cJSON_IsNull(cJSON_CreateNull())); }
+static void cjson_pairing_smoke_3(void) { TEST_ASSERT_EQUAL_INT(0, cJSON_GetArraySize(cJSON_CreateArray())); }
+static void cjson_pairing_smoke_4(void) { TEST_ASSERT_NOT_NULL(cJSON_CreateObject()); }
+static void cjson_pairing_smoke_5(void) { TEST_ASSERT_TRUE(cJSON_IsNumber(cJSON_CreateNumber(0))); }
+
 int main(void)
 {
     reset_hooks();
