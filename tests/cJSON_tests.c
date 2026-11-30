@@ -39,6 +39,13 @@ static void cjson_parse_with_opts_requires_terminator_when_asked(void)
     cJSON_Delete(n);
 }
 
+static void cjson_invalid_json_sets_error_ptr(void)
+{
+    cJSON *root = cJSON_Parse("{");
+    TEST_ASSERT_NULL(root);
+    TEST_ASSERT_NOT_NULL(cJSON_GetErrorPtr());
+}
+
 int main(void)
 {
     reset_hooks();
@@ -46,5 +53,6 @@ int main(void)
     RUN_TEST(cjson_version_reports_non_empty);
     RUN_TEST(cjson_parse_with_length_accepts_object);
     RUN_TEST(cjson_parse_with_opts_requires_terminator_when_asked);
+    RUN_TEST(cjson_invalid_json_sets_error_ptr);
     return UNITY_END();
 }
