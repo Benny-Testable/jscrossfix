@@ -16,3 +16,11 @@ Canonical remote: https://github.com/Prathikshatestable/cjson-ccpp-golden
 `infra/terraform/` is a minimal IaC sample only (Checkov is not on the default `c_cpp` plan; present for cross-lane/manual runs).
 
 Baseline commit for tool 8 is the first git commit on `master` (`.wb_baseline_sha` / `.wb_baseline_meta.json`).
+
+## History-fix branch (`testable/history-fix`)
+
+- **Purpose:** Repo-side fixes for run `c59fd5ec` history metrics (Side Effect Mapping, Validation Suite Updates, diff-cover baseline).
+- **Pairing:** `cJSON.c` + `tests/cJSON_tests.c` (Unity) in the same commits.
+- **Baseline:** `.wb_baseline_sha` points at `f4677f2` (before fixture commits on this branch).
+- **Still platform-blocked after repo fix:** Reviewer Fatigue (needs two runs with a source commit between), Impact-Driven Verification / Fresh Logic Proofing (`diff_cover_runner.py` gcovr path).
+
