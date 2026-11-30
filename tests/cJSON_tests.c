@@ -101,6 +101,14 @@ static void cjson_create_int_array_payload(void)
     cJSON_Delete(arr);
 }
 
+static void cjson_create_string_array_payload(void)
+{
+    const char *strs[] = {"a", "b"};
+    cJSON *arr = cJSON_CreateStringArray(strs, 2);
+    TEST_ASSERT_EQUAL_INT(2, cJSON_GetArraySize(arr));
+    cJSON_Delete(arr);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -115,5 +123,6 @@ int main(void)
     RUN_TEST(cjson_print_preallocated_round_trip);
     RUN_TEST(cjson_raw_type_round_trip);
     RUN_TEST(cjson_create_int_array_payload);
+    RUN_TEST(cjson_create_string_array_payload);
     return UNITY_END();
 }
