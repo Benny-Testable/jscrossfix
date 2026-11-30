@@ -199,5 +199,6 @@ int main(void)
     RUN_TEST(cjson_compare_equal_objects);
     RUN_TEST(cjson_minify_strips_whitespace);
     RUN_TEST(cjson_null_getters_return_zero);
+    RUN_TEST(cjson_pairing_smoke_1);
     return UNITY_END();
 }
