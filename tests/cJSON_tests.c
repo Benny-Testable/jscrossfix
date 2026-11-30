@@ -56,6 +56,17 @@ static void cjson_get_string_and_number_value_helpers(void)
     cJSON_Delete(n);
 }
 
+static void cjson_is_type_predicates_on_literals(void)
+{
+    cJSON *t = cJSON_CreateTrue();
+    cJSON *f = cJSON_CreateFalse();
+    TEST_ASSERT_TRUE(cJSON_IsTrue(t));
+    TEST_ASSERT_TRUE(cJSON_IsFalse(f));
+    TEST_ASSERT_TRUE(cJSON_IsBool(t));
+    cJSON_Delete(t);
+    cJSON_Delete(f);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -65,5 +76,6 @@ int main(void)
     RUN_TEST(cjson_parse_with_opts_requires_terminator_when_asked);
     RUN_TEST(cjson_invalid_json_sets_error_ptr);
     RUN_TEST(cjson_get_string_and_number_value_helpers);
+    RUN_TEST(cjson_is_type_predicates_on_literals);
     return UNITY_END();
 }
