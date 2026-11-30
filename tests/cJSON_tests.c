@@ -67,6 +67,15 @@ static void cjson_is_type_predicates_on_literals(void)
     cJSON_Delete(f);
 }
 
+static void cjson_has_object_item_case_sensitive(void)
+{
+    cJSON *obj = cJSON_CreateObject();
+    cJSON_AddItemToObject(obj, "Key", cJSON_CreateNumber(1));
+    TEST_ASSERT_TRUE(cJSON_HasObjectItem(obj, "Key"));
+    TEST_ASSERT_NULL(cJSON_GetObjectItemCaseSensitive(obj, "key"));
+    cJSON_Delete(obj);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -77,5 +86,6 @@ int main(void)
     RUN_TEST(cjson_invalid_json_sets_error_ptr);
     RUN_TEST(cjson_get_string_and_number_value_helpers);
     RUN_TEST(cjson_is_type_predicates_on_literals);
+    RUN_TEST(cjson_has_object_item_case_sensitive);
     return UNITY_END();
 }
