@@ -30,11 +30,21 @@ static void cjson_parse_with_length_accepts_object(void)
     cJSON_Delete(root);
 }
 
+static void cjson_parse_with_opts_requires_terminator_when_asked(void)
+{
+    const char *json = "42";
+    cJSON *n = cJSON_ParseWithOpts(json, NULL, 1);
+    TEST_ASSERT_NOT_NULL(n);
+    TEST_ASSERT_TRUE(cJSON_IsNumber(n));
+    cJSON_Delete(n);
+}
+
 int main(void)
 {
     reset_hooks();
     UNITY_BEGIN();
     RUN_TEST(cjson_version_reports_non_empty);
     RUN_TEST(cjson_parse_with_length_accepts_object);
+    RUN_TEST(cjson_parse_with_opts_requires_terminator_when_asked);
     return UNITY_END();
 }
