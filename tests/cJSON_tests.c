@@ -93,6 +93,14 @@ static void cjson_raw_type_round_trip(void)
     cJSON_Delete(raw);
 }
 
+static void cjson_create_int_array_payload(void)
+{
+    const int vals[] = {1, 2, 3};
+    cJSON *arr = cJSON_CreateIntArray(vals, 3);
+    TEST_ASSERT_EQUAL_INT(3, cJSON_GetArraySize(arr));
+    cJSON_Delete(arr);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -106,5 +114,6 @@ int main(void)
     RUN_TEST(cjson_has_object_item_case_sensitive);
     RUN_TEST(cjson_print_preallocated_round_trip);
     RUN_TEST(cjson_raw_type_round_trip);
+    RUN_TEST(cjson_create_int_array_payload);
     return UNITY_END();
 }
