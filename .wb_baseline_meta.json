@@ -1,6 +1,5 @@
 {
-  "commit_sha": "2f72748b160d420e4918ea0bcf84d05a4e8c1e26",
-  "resolution_source": "repo_seed",
-  "skip_reason": null,
-  "note": "First commit baseline for diff-cover (Coverage Delta)."
+  "commit_sha": "f4677f2bd5fe2a65c6c6746baf4f5d21b97f258f",
+  "resolution_source": "pre_history_fix_baseline",
+  "skip_reason": null
 }
