@@ -163,6 +163,13 @@ static void cjson_compare_equal_objects(void)
     cJSON_Delete(b);
 }
 
+static void cjson_minify_strips_whitespace(void)
+{
+    char input[] = "{ \"a\" : 1 }";
+    cJSON_Minify(input);
+    TEST_ASSERT_EQUAL_STRING("{\"a\":1}", input);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -184,5 +191,6 @@ int main(void)
     RUN_TEST(cjson_insert_item_in_array);
     RUN_TEST(cjson_duplicate_preserves_types);
     RUN_TEST(cjson_compare_equal_objects);
+    RUN_TEST(cjson_minify_strips_whitespace);
     return UNITY_END();
 }
