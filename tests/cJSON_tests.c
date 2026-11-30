@@ -21,10 +21,20 @@ static void cjson_version_reports_non_empty(void)
     TEST_ASSERT_GREATER_THAN(0, (int)strlen(version));
 }
 
+static void cjson_parse_with_length_accepts_object(void)
+{
+    const char *json = "{\"a\":1}";
+    cJSON *root = cJSON_ParseWithLength(json, strlen(json));
+    TEST_ASSERT_NOT_NULL(root);
+    TEST_ASSERT_TRUE(cJSON_IsObject(root));
+    cJSON_Delete(root);
+}
+
 int main(void)
 {
     reset_hooks();
     UNITY_BEGIN();
     RUN_TEST(cjson_version_reports_non_empty);
+    RUN_TEST(cjson_parse_with_length_accepts_object);
     return UNITY_END();
 }
