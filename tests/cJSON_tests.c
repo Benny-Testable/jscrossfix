@@ -86,6 +86,13 @@ static void cjson_print_preallocated_round_trip(void)
     cJSON_Delete(n);
 }
 
+static void cjson_raw_type_round_trip(void)
+{
+    cJSON *raw = cJSON_CreateRaw("0123");
+    TEST_ASSERT_TRUE(cJSON_IsRaw(raw));
+    cJSON_Delete(raw);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -98,5 +105,6 @@ int main(void)
     RUN_TEST(cjson_is_type_predicates_on_literals);
     RUN_TEST(cjson_has_object_item_case_sensitive);
     RUN_TEST(cjson_print_preallocated_round_trip);
+    RUN_TEST(cjson_raw_type_round_trip);
     return UNITY_END();
 }
