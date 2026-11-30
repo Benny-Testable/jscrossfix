@@ -76,6 +76,16 @@ static void cjson_has_object_item_case_sensitive(void)
     cJSON_Delete(obj);
 }
 
+static void cjson_print_preallocated_round_trip(void)
+{
+    cJSON *n = cJSON_CreateNumber(7);
+    char buf[32];
+    memset(buf, 0, sizeof(buf));
+    TEST_ASSERT_TRUE(cJSON_PrintPreallocated(n, buf, (int)sizeof(buf), 0));
+    TEST_ASSERT_EQUAL_STRING("7", buf);
+    cJSON_Delete(n);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -87,5 +97,6 @@ int main(void)
     RUN_TEST(cjson_get_string_and_number_value_helpers);
     RUN_TEST(cjson_is_type_predicates_on_literals);
     RUN_TEST(cjson_has_object_item_case_sensitive);
+    RUN_TEST(cjson_print_preallocated_round_trip);
     return UNITY_END();
 }
