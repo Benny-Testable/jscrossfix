@@ -170,6 +170,12 @@ static void cjson_minify_strips_whitespace(void)
     TEST_ASSERT_EQUAL_STRING("{\"a\":1}", input);
 }
 
+static void cjson_null_getters_return_zero(void)
+{
+    TEST_ASSERT_EQUAL_DOUBLE(0.0, cJSON_GetNumberValue(NULL));
+    TEST_ASSERT_TRUE(cJSON_IsInvalid(NULL));
+}
+
 int main(void)
 {
     reset_hooks();
@@ -192,5 +198,6 @@ int main(void)
     RUN_TEST(cjson_duplicate_preserves_types);
     RUN_TEST(cjson_compare_equal_objects);
     RUN_TEST(cjson_minify_strips_whitespace);
+    RUN_TEST(cjson_null_getters_return_zero);
     return UNITY_END();
 }
