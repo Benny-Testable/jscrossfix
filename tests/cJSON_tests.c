@@ -200,5 +200,6 @@ int main(void)
     RUN_TEST(cjson_minify_strips_whitespace);
     RUN_TEST(cjson_null_getters_return_zero);
     RUN_TEST(cjson_pairing_smoke_1);
+    RUN_TEST(cjson_pairing_smoke_2);
     return UNITY_END();
 }
