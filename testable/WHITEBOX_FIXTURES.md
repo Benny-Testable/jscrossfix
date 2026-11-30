@@ -15,7 +15,7 @@ Canonical remote: https://github.com/Prathikshatestable/cjson-ccpp-golden
 
 `infra/terraform/` is a minimal IaC sample only (Checkov is not on the default `c_cpp` plan; present for cross-lane/manual runs).
 
-Baseline commit for tool 8 is the first git commit on `master` (`.wb_baseline_sha` / `.wb_baseline_meta.json`).
+On `master`, the baseline marker still seeds the first squashed commit; on `testable/history-fix`, baseline is `f4677f2` (pre-fixture Benny HEAD).
 
 ## History-fix branch (`testable/history-fix`)
 
