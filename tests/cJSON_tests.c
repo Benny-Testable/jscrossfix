@@ -176,11 +176,36 @@ static void cjson_null_getters_return_zero(void)
     TEST_ASSERT_TRUE(cJSON_IsInvalid(NULL));
 }
 
-static void cjson_pairing_smoke_1(void) { TEST_ASSERT_NOT_NULL(cJSON_CreateNull()); cJSON_Delete(cJSON_CreateNull()); }
-static void cjson_pairing_smoke_2(void) { TEST_ASSERT_TRUE(cJSON_IsNull(cJSON_CreateNull())); }
-static void cjson_pairing_smoke_3(void) { TEST_ASSERT_EQUAL_INT(0, cJSON_GetArraySize(cJSON_CreateArray())); }
-static void cjson_pairing_smoke_4(void) { TEST_ASSERT_NOT_NULL(cJSON_CreateObject()); }
-static void cjson_pairing_smoke_5(void) { TEST_ASSERT_TRUE(cJSON_IsNumber(cJSON_CreateNumber(0))); }
+static void cjson_pairing_smoke_1(void)
+{
+    cJSON *n = cJSON_CreateNull();
+    TEST_ASSERT_NOT_NULL(n);
+    cJSON_Delete(n);
+}
+static void cjson_pairing_smoke_2(void)
+{
+    cJSON *n = cJSON_CreateNull();
+    TEST_ASSERT_TRUE(cJSON_IsNull(n));
+    cJSON_Delete(n);
+}
+static void cjson_pairing_smoke_3(void)
+{
+    cJSON *a = cJSON_CreateArray();
+    TEST_ASSERT_EQUAL_INT(0, cJSON_GetArraySize(a));
+    cJSON_Delete(a);
+}
+static void cjson_pairing_smoke_4(void)
+{
+    cJSON *o = cJSON_CreateObject();
+    TEST_ASSERT_NOT_NULL(o);
+    cJSON_Delete(o);
+}
+static void cjson_pairing_smoke_5(void)
+{
+    cJSON *n = cJSON_CreateNumber(0);
+    TEST_ASSERT_TRUE(cJSON_IsNumber(n));
+    cJSON_Delete(n);
+}
 
 int main(void)
 {
