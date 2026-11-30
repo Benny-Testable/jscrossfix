@@ -145,6 +145,15 @@ static void cjson_insert_item_in_array(void)
     cJSON_Delete(arr);
 }
 
+static void cjson_duplicate_preserves_types(void)
+{
+    cJSON *obj = cJSON_Parse("{\"b\":true}");
+    cJSON *dup = cJSON_Duplicate(obj, 1);
+    TEST_ASSERT_TRUE(cJSON_IsTrue(cJSON_GetObjectItem(dup, "b")));
+    cJSON_Delete(obj);
+    cJSON_Delete(dup);
+}
+
 int main(void)
 {
     reset_hooks();
@@ -164,5 +173,6 @@ int main(void)
     RUN_TEST(cjson_detach_via_pointer);
     RUN_TEST(cjson_replace_item_in_object);
     RUN_TEST(cjson_insert_item_in_array);
+    RUN_TEST(cjson_duplicate_preserves_types);
     return UNITY_END();
 }
