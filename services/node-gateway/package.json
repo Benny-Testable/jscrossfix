@@ -1,0 +1,6 @@
+{
+  "name": "node-gateway",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "type": "module"
+}
